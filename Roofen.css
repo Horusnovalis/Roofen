@@ -1,0 +1,570 @@
+@import url("https://fonts.googleapis.com/css2?family=Della+Respira&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap");
+@font-face {
+    font-family: montserrat;
+    src: url(./Font/Montserrat-Regular.ttf);
+}
+/*je te préviens je vais salir ton code avec plein de commentaires comme celui ci
+mais je pense que tu devrais les lires quand meme ca va t'aisder à mieux assimiler le css 
+d'un autre coté moi perso quand je bloque sur un probleme de CSS je vais voir la cocumentation officielle ou je demande à google puis y'a stack over flow aussi*/
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: montserrat;
+    box-sizing: border-box;
+}
+
+/* premier truc je me rend compte que tu n'a mis aucune section @media
+e, gros c'est la section qui definit le comportement de chaque élément de ton appou site sur un telephone après y'a bootstrap mais tu verra ca plus tard*/
+/*ah non déso j'e me suis trompé j'ai trouvé la section @media*/
+.Top-bar {
+    width: 100%;
+    height: 30px;
+    background-color: blue;
+    color: white;
+    display: flex;
+    padding: 0px 50px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    /* ici j'ajoute le flex-wrap pour eviter le débordement sur tablettes */
+    flex-wrap: wrap;
+}
+.Top-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+}
+.Top-item {
+    margin-right: 20px;
+}
+header {
+    /* border: 1px solid red; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 70px;
+    margin: auto;
+    padding: 20px 50px;
+    background-color: white;
+    /*bah le flex-wrap ici c'est pour mieux gérer les éléments sur petits écrans */
+    flex-wrap: wrap;
+}
+.En-tête {
+    width: 100%;
+    height: 90vh;
+    background-color: white;
+    background-image: url(./maitre\ d\'oeuvre.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* border: 1px solid orangered; */
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.logo {
+    /* border: 1px solid black; */
+}
+.logo h1 {
+    color: rgb(4, 1, 27);
+}
+.logo span {
+    color: rgb(8, 101, 223);
+}
+.option {
+    /* border: 1px solid black; */
+}
+.option ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+.option ul li a {
+    text-decoration: none;
+    color: rgb(4, 1, 27);
+    font-size: 16px;
+    transition: 0.5s;
+}
+.option ul li a:hover {
+    color: blue;
+}
+.bouton {
+    /* border: 1px solid black; */
+}
+button {
+    background: blue;
+    color: white;
+    font-weight: bold;
+    padding: 10px 15px;
+    font-size: 14px;
+    border: none;
+    text-transform: uppercase;
+}
+button:hover {
+    cursor: pointer;
+    background-color: #0000ff;
+    color: white;
+    transition: 0.5s;
+}
+.menu {
+    display: none;
+}
+.Présentation {
+    /* border: 1px solid orangered; */
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    justify-content: center;
+    gap: 30px;
+    /* height: 60%; */
+    padding: 5px 70px;
+    color: white;
+    align-items: flex-start;
+}
+.Présentation h1 {
+    font-size: 60px;
+    z-index: 1;
+}
+.Présentation h3 {
+    z-index: 1;
+}
+.Présentation p {
+    z-index: 1;
+}
+.lien {
+    /* border: 1px solid orangered; */
+    padding: 5px 70px;
+}
+.Présentation button {
+    z-index: 10;
+}
+.overlay {
+    width: 100%;
+    height: 90vh;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 2, 3, 0.82) 0%,
+        rgba(87, 199, 133, 0) 82%
+    );
+    position: absolute;
+}
+.about {
+    width: 100%;
+    height: 130vh;
+    padding: 80px 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    background-color: white;
+    /*le Padding doit s'adapter avec padding max pour éviter les débordements */
+    /* Sur grands écrans: 80px 150px (inchangé) */
+}
+.carte {
+    width: 1000px;
+    height: 200px;
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    top: -60px;
+    /* border: 1px solid black; */
+    /* maintenant j'utiise le max-width au lieu de width fixe pour éviter débordement */
+    max-width: 90%;
+    /* je retire le flex-wrap pour permettre le scroll horizontal des éléments de la carte sur mobile  */
+    flex-wrap: nowrap;
+}
+.about-content {
+    width: 1000px;
+    height: 500px;
+    position: absolute;
+    top: 200px;
+    display: flex;
+    /* border: 1px solid black; */
+    /* je passe à l'utilisation de max-width pour adapté à la largeur d'écran */
+    max-width: 90%;
+    /* le height est sur auto sur petit écran sera géré par @media */
+}
+.carte-box {
+    width: 230px;
+    height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: rgb(244, 245, 247);
+    /* lee min-width au lieu de width fixe pour augmenter la flexibilité */
+    min-width: 200px;
+    flex: 1;
+    max-width: 250px;
+
+    p {
+        text-align: center;
+    }
+
+    a {
+        text-decoration: none;
+        color: black;
+        font-size: 12px;
+        font-weight: bold;
+    }
+}
+.about-image {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: end;
+    background-image: url(./maitre\ d\'oeuvre.jpg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* border: 1px solid black; */
+}
+.about-info {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+    padding-left: 40px;
+    /* border: 1px solid black; */
+
+    h4 {
+        color: blue;
+        text-decoration: underline;
+    }
+
+    h2 {
+        font-size: 35px;
+    }
+}
+.badge {
+    width: 150px;
+    height: 150px;
+    background-color: blue;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    z-index: 1;
+    border-radius: 50% 50% 50% 0px;
+
+    p {
+        text-align: center;
+    }
+}
+.about-subdiv {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    /* border: 1px solid black; */
+
+    .subdivise-item {
+        width: 45%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-radius: 5px;
+        border-left: 4px solid blue;
+        box-shadow: 0 0 60px rgba(128, 128, 128, 0.5);
+        /* border: 1px solid black; */
+    }
+}
+.white {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 50%;
+    bottom: 10px;
+    left: 10px;
+}
+.services {
+    width: 100%;
+    background-color: rgb(230, 222, 222);
+    padding: 80px 10%;
+    text-align: center;
+    gap: 30px;
+    /* padding adaptatif avec clamp c(est pour une croissance progressive */
+    padding: clamp(40px, 10%, 80px) clamp(20px, 10%, 150px);
+    h3 {
+        color: blue;
+        text-decoration: underline;
+    }
+
+    h2 {
+        font-size: 35px;
+    }
+}
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    /*le flex-wrap est là pour adapter plusieurs cartes sur écrans rétrécis */
+    flex-wrap: wrap;
+}
+.card {
+    width: 320px;
+    background-color: white;
+    position: relative;
+    margin-top: 50px;
+    /* je passe à l'utilisation de max-width pour que les cartes soient aussi responsives */
+    max-width: 100%;
+}
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+.card-content {
+    padding: 25px;
+    position: relative;
+    h4 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: black;
+    }
+
+    p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    a {
+        text-decoration: none;
+        color: #2f80ed;
+        font-weight: bold;
+    }
+
+    img {
+        background-color: blue;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        position: absolute;
+        top: -35px;
+        right: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+    }
+}
+.card-content a:hover {
+    color: black;
+}
+
+@media (max-width: 640px) {
+    header {
+        padding: 20px;
+    }
+    .Top-left {
+        display: none;
+    }
+
+    .Top-bar {
+        justify-content: end;
+        padding: 20px;
+    }
+
+    .option {
+        display: none;
+    }
+
+    .bouton {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .Présentation {
+        padding: 20px;
+        gap: 20px;
+
+        h1 {
+            font-size: 45px;
+        }
+        p {
+            font-size: 14px;
+        }
+    }
+
+    .about {
+        width: 100%;
+        /* position: static; */
+        /* height: 2000px; */
+        padding: 50px 20px;
+        gap: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background-color: white;
+    }
+
+    .carte {
+        width: 100%;
+        display: flex;
+        /* position: static; */
+        /*flex-direction row au lieu de column pour scroll horizontal */
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+
+        /*le overflow-x auto pour permettre le scroll horizontal sur mobile 
+        ⚠️⚠️⚠️JE SUIS ENTRAIN D'ECOUTER LE TITRE OVERFLOW DE ELLEY DUHÉ ⚠️⚠️⚠️
+        t'as capté la blague avec over flow? heheheheheheh */
+
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 15px;
+        padding: 10px 0;
+        /* Scroll smooth pour meilleure UX */
+        scroll-behavior: smooth;
+        /* ici on Permet au scroll d'apparaître sur mobile */
+        -webkit-overflow-scrolling: touch;
+    }
+    .carte-box {
+        /* le width fixe au lieu de 100% pour permettre le scroll horizontal */
+        width: 280px;
+        min-width: 280px;
+        flex-shrink: 0;
+        /* on evite que les cartes se rétrécissent lors du scroll */
+        height: 230px;
+        max-width: none;
+    }
+    .about-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        /* position: static; */
+    }
+    .about-image {
+        width: 100%;
+        height: 400px;
+    }
+    .about-info {
+        width: 100%;
+        padding-left: 0;
+    }
+    .service-container {
+        flex-direction: column;
+    }
+    .about-subdiv {
+        flex-direction: column;
+        gap: 20px;
+        height: auto;
+
+        .subdivise-item {
+            width: 100%;
+        }
+    }
+}
+
+/* ⚠️ c'est ici que je modifié réélémént media query pour tablettes (768px à 1024px) 
+pour offrir une meilleure expérience entre mobiles et desktops */
+@media (max-width: 1024px) and (min-width: 641px) {
+    header {
+        padding: 20px 30px;
+        /*d'abord je reduit le Padding  pour tablettes pour mieux utiliser l'espace */
+    }
+
+    .Top-bar {
+        padding: 0px 30px;
+        /* ici tout estg ajusté pour les tablettes */
+    }
+
+    .Présentation {
+        padding: 30px 40px;
+        /*  non fallait que j'adapte encore le padding */
+
+        h1 {
+            font-size: 50px;
+            /*je réduis la taille de la police poiur les tablettes */
+        }
+    }
+
+    .about {
+        padding: 60px 40px;
+        /*okay le padding est réduit pour une meilleure utilisation d'espace sur les tablette */
+        height: auto;
+    }
+
+    .carte {
+        width: 100%;
+        max-width: none;
+        flex-wrap: wrap;
+        /* bon maintenanyt je vais permettre aux cartes de se réarranger en 2 colonnes sur tablette */
+        gap: 20px;
+    }
+
+    .carte-box {
+        width: calc(50% - 10px);
+        /*2 cartes par ligne sur tablette au lieu de 4 */
+        max-width: none;
+    }
+
+    .about-content {
+        width: 100%;
+        max-width: none;
+        height: auto;
+        top: auto;
+        position: static;
+        /*la  Position est sur static pour un (ou une je sais pas) meilleur layout sur tablette */
+    }
+
+    .about-image {
+        width: 100%;
+        height: 300px;
+        /*  la Hauteur est réduite appropriée et pour les tablette */
+    }
+
+    .about-info {
+        width: 100%;
+        padding-left: 20px;
+        /* le Padding est appliqué pour tablettes */
+    }
+
+    .services {
+        padding: clamp(40px, 5%, 60px) clamp(20px, 5%, 80px);
+        /* okay le Padding doit etre pluq plus conservateur pour tablettes */
+    }
+
+    .service-container {
+        gap: 30px;
+        /* le Gap je le réduit pour économiser l'espace */
+    }
+
+    .card {
+        width: calc(50% - 15px);
+        /* les je les définis à 50% sur tablette au lieu de full width */
+        max-width: none;
+    }
+
+    .about-subdiv {
+        flex-direction: column;
+        /* je place les Items verticalement sur tablette */
+    }
+}
+
+/*PURÉE ÇA A ÉTÉ LONG MAIS J'AI EN FIN FINI  bonne chance pour ta maquette  et passe le salam à HINDRA  et surtout YAS
+oh et désolé pour ce délige de commentaires dans ton code mais fallait que je le fasse pour t'expliquer chaque modification
+
+G!*/
